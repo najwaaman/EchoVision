@@ -1,0 +1,33 @@
+{
+  "id": "echovision",
+  "name": "EchoVision",
+  "description": "An intelligent pair of eyes for blind and visually impaired people. Captures real-time environment frames, identifies rooms, labels trip hazards, and answers vocal questions.",
+  "version": "1.0.0",
+  "author": "Your Team Name",
+  "permissions": [
+    "camera",
+    "microphone",
+    "location",
+    "storage",
+    "sampling"
+  ],
+  "ui": {
+    "bundle": "./ui/",
+    "entry": "index.html"
+  },
+  "executa": {
+    "tools": [
+      {
+        "name": "analyze_scene",
+        "description": "Analyzes a camera image frame to identify room characteristics, object proximities, and urgent physical hazards for safe navigation.",
+        "handler": "node tool/echovision_tool.js"
+      },
+      {
+        "name": "read_text",
+        "description": "Reads visible text from a camera image and returns a short spoken result.",
+        "handler": "node tool/echovision_tool.js"
+      }
+    ]
+  },
+  "categories": ["accessibility", "ai-vision"]
+}
